@@ -1,0 +1,792 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NEXAURA DIGITAL - AI creativity, website development and video editing.">
+<title>NEXAURA DIGITAL | Creative Digital Agency</title>
+
+<style>
+:root {
+  --blue: #2563eb;
+  --navy: #101828;
+  --muted: #667085;
+  --light: #f5f8ff;
+  --border: #e7ecf4;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--navy);
+  background: white;
+  line-height: 1.6;
+}
+
+.container {
+  width: 90%;
+  max-width: 1150px;
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  background: rgba(255,255,255,.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+}
+
+nav {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  font-size: 19px;
+  letter-spacing: 1px;
+}
+
+.brand svg {
+  width: 38px;
+  height: 38px;
+}
+
+.brand span {
+  color: var(--blue);
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #344054;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-links a:hover {
+  color: var(--blue);
+}
+
+.menu {
+  display: none;
+  border: 0;
+  background: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 13px 23px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.primary {
+  background: var(--blue);
+  color: white;
+}
+
+.primary:hover {
+  background: #1748b8;
+  transform: translateY(-2px);
+}
+
+.outline {
+  border: 1px solid var(--border);
+  color: var(--navy);
+  background: white;
+}
+
+.hero {
+  padding: 110px 0;
+  text-align: center;
+  background: linear-gradient(120deg,#fff,#eff5ff);
+}
+
+.tag {
+  display: inline-block;
+  padding: 7px 15px;
+  background: #e8f0ff;
+  color: var(--blue);
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 23px;
+}
+
+.hero h1 {
+  font-size: clamp(40px,7vw,70px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+}
+
+.hero h1 span {
+  color: var(--blue);
+}
+
+.hero p {
+  max-width: 640px;
+  margin: 23px auto 30px;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+section {
+  padding: 85px 0;
+}
+
+.heading {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.heading h2 {
+  font-size: 36px;
+  margin-bottom: 9px;
+}
+
+.heading p {
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+
+.card {
+  border: 1px solid var(--border);
+  padding: 28px;
+  border-radius: 14px;
+  background: white;
+  transition: .25s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px #10182812;
+}
+
+.icon {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  background: #edf3ff;
+  border-radius: 12px;
+  font-size: 24px;
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.about {
+  background: var(--light);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 45px;
+  align-items: center;
+}
+
+.about-grid h2 {
+  font-size: 36px;
+  line-height: 1.2;
+  margin-bottom: 18px;
+}
+
+.about-grid p {
+  color: var(--muted);
+  margin-bottom: 15px;
+}
+
+.about-box {
+  padding: 32px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+}
+
+.feature {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  font-weight: 600;
+}
+
+.feature:last-child {
+  border: none;
+}
+
+/* PORTFOLIO */
+
+.portfolio-card {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: white;
+}
+
+.portfolio-card img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+  background: var(--light);
+}
+
+.portfolio-info {
+  padding: 22px;
+}
+
+.portfolio-info p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 7px;
+}
+
+.project-type {
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* PRICING */
+
+.pricing {
+  background: var(--light);
+}
+
+.price-card {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 28px;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.price-card.popular {
+  border: 2px solid var(--blue);
+}
+
+.price {
+  font-size: 36px;
+  font-weight: 900;
+  margin: 13px 0;
+}
+
+.price small {
+  font-size: 13px;
+  font-weight: normal;
+  color: var(--muted);
+}
+
+.price-card ul {
+  list-style: none;
+  margin: 20px 0;
+  flex: 1;
+}
+
+.price-card li {
+  padding: 8px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.price-card li::before {
+  content: "✓ ";
+  color: var(--blue);
+  font-weight: bold;
+}
+
+.price-card .btn {
+  text-align: center;
+}
+
+/* CONTACT */
+
+.contact {
+  background: white;
+}
+
+.contact-box {
+  max-width: 650px;
+  margin: auto;
+  padding: 35px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  box-shadow: 0 10px 35px #10182808;
+}
+
+.contact-box input,
+.contact-box select,
+.contact-box textarea {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 15px;
+  border: 1px solid #d0d5dd;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.contact-box textarea {
+  height: 130px;
+  resize: vertical;
+}
+
+.contact-box button {
+  width: 100%;
+  font-size: 15px;
+}
+
+.note {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 35px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer strong {
+  color: var(--navy);
+}
+
+@media(max-width:800px) {
+  .grid,
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: white;
+    flex-direction: column;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .hero {
+    padding: 80px 0;
+  }
+
+  .heading h2,
+  .about-grid h2 {
+    font-size: 29px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="container">
+
+  <!-- CUSTOM NEXAURA SVG LOGO -->
+  <a href="#home" class="brand" style="text-decoration:none;color:inherit">
+    <svg viewBox="0 0 100 100" fill="none"
+         xmlns="http://www.w3.org/2000/svg">
+      <rect x="5" y="5" width="90" height="90" rx="23"
+            fill="#2563eb"/>
+      <path d="M26 72V28L74 72V28"
+            stroke="white" stroke-width="10"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    NEXAURA<span>.</span>
+  </a>
+
+  <button class="menu" id="menuBtn"
+    aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+</nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="container">
+  <div class="tag">CREATIVE DIGITAL AGENCY</div>
+
+  <h1>
+    Build smarter.<br>
+    Create <span>better.</span>
+  </h1>
+
+  <p>
+    We bring ideas to life through AI-powered creativity,
+    modern website development and professional video editing.
+  </p>
+
+  <a href="#services" class="btn primary">Explore Services</a>
+  <a href="#contact" class="btn outline">Let's Talk</a>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+<div class="container">
+
+  <div class="heading">
+    <h2>Our Services</h2>
+    <p>Everything you need to grow your digital presence.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <div class="icon">🤖</div>
+      <h3>AI Services</h3>
+      <p>
+        AI-assisted creative content, social media graphics,
+        promotional designs and digital content production.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">💻</div>
+      <h3>Website Development</h3>
+      <p>
+        Responsive business websites, landing pages,
+        portfolio websites and modern web experiences.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="icon">🎬</div>
+      <h3>Video Editing</h3>
+      <p>
+        YouTube videos, short-form content, promotional
+        videos and engaging visual storytelling.
+      </p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" style="background:#f5f8ff">
+<div class="container">
+
+  <div class="heading">
+    <h2>Our Creative Portfolio</h2>
+    <p>Explore our sample concepts and creative direction.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="portfolio-card">
+      <img
+        src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800"
+        alt="Website dashboard concept">
+      <div class="portfolio-info">
+        <span class="project-type">WEB DEVELOPMENT</span>
+        <h3>Business Website</h3>
+        <p>A modern website concept for a growing business.</p>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <img
+        src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800"
+        alt="Artificial intelligence concept">
+      <div class="portfolio-info">
+        <span class="project-type">AI CREATIVE</span>
+        <h3>AI Innovation</h3>
+        <p>A concept exploring AI-assisted creative workflows.</p>
+      </div>
+    </div>
+
+    <div class="portfolio-card">
+      <img
+        src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?w=800"
+        alt="Video camera production">
+      <div class="portfolio-info">
+        <span class="project-type">VIDEO PRODUCTION</span>
+        <h3>Creative Video</h3>
+        <p>A visual concept for digital video production.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+<div class="container">
+
+  <div class="heading">
+    <h2>Our Starting Prices</h2>
+    <p>Illustrative introductory prices in USD. Final quotes depend on the project.</p>
+  </div>
+
+  <div class="grid">
+
+    <div class="price-card">
+      <h3>AI Creative</h3>
+      <div class="price">$10 <small>/ project</small></div>
+      <ul>
+        <li>Basic AI-assisted graphic</li>
+        <li>One creative concept</li>
+        <li>One revision</li>
+        <li>Digital delivery</li>
+      </ul>
+      <a href="#contact" class="btn outline">Get Started</a>
+    </div>
+
+    <div class="price-card popular">
+      <div class="tag">POPULAR</div>
+      <h3>Website Starter</h3>
+      <div class="price">$75 <small>/ project</small></div>
+      <ul>
+        <li>Simple landing page</li>
+        <li>Responsive layout</li>
+        <li>Basic contact section</li>
+        <li>One revision</li>
+      </ul>
+      <a href="#contact" class="btn primary">Get Started</a>
+    </div>
+
+    <div class="price-card">
+      <h3>Video Editing</h3>
+      <div class="price">$15 <small>/ video</small></div>
+      <ul>
+        <li>Short-form video edit</li>
+        <li>Basic transitions</li>
+        <li>Text and captions</li>
+        <li>One revision</li>
+      </ul>
+      <a href="#contact" class="btn outline">Get Started</a>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container about-grid">
+
+  <div>
+    <div class="tag">ABOUT NEXAURA</div>
+    <h2>Ideas into digital experiences.</h2>
+
+    <p>
+      NEXAURA DIGITAL is a growing creative agency concept
+      focused on combining technology, creativity and design.
+    </p>
+
+    <p>
+      We aim to help creators and businesses build their
+      online presence with useful digital services.
+    </p>
+  </div>
+
+  <div class="about-box">
+    <h3>Our Values</h3>
+    <div class="feature">✓ Modern design</div>
+    <div class="feature">✓ Creative thinking</div>
+    <div class="feature">✓ Technology-driven workflows</div>
+    <div class="feature">✓ Clear communication</div>
+    <div class="feature">✓ Focus on quality</div>
+  </div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+<div class="container">
+
+  <div class="heading">
+    <h2>Let's Work Together</h2>
+    <p>Tell us about your next digital project.</p>
+  </div>
+
+  <div class="contact-box">
+
+    <form id="contactForm">
+
+      <input id="name" type="text"
+        placeholder="Your name" required>
+
+      <input id="email" type="email"
+        placeholder="Your email address" required>
+
+      <select id="service" required>
+        <option value="">Choose a service</option>
+        <option>AI Services</option>
+        <option>Website Development</option>
+        <option>Video Editing</option>
+      </select>
+
+      <textarea id="message"
+        placeholder="Describe your project..."
+        required></textarea>
+
+      <button class="btn primary" type="submit">
+        Send Enquiry →
+      </button>
+
+      <p class="note">
+        This form opens your email application with your
+        enquiry prepared. It does not send automatically.
+      </p>
+
+    </form>
+  </div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+  <strong>NEXAURA DIGITAL</strong>
+  <p>Creative thinking. Digital innovation.</p>
+  <p>© <span id="year"></span> NEXAURA DIGITAL. All rights reserved.</p>
+</div>
+</footer>
+
+<script>
+
+// Mobile navigation
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+
+  const opened = navLinks.classList.contains("active");
+
+  menuBtn.textContent = opened ? "✕" : "☰";
+  menuBtn.setAttribute("aria-expanded", opened);
+});
+
+// Close mobile navigation
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+    menuBtn.textContent = "☰";
+    menuBtn.setAttribute("aria-expanded", "false");
+  });
+});
+
+// Automatic copyright year
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+// CONTACT FORM
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const service = document.getElementById("service").value;
+  const message = document.getElementById("message").value.trim();
+
+  if (!name || !email || !service || !message) {
+    alert("Please complete all fields.");
+    return;
+  }
+
+  // Replace with a parent-approved business email.
+  const businessEmail = "YOUR-PARENT-APPROVED-EMAIL@example.com";
+
+  if (businessEmail.includes("YOUR-PARENT")) {
+    alert("Please configure the business email before accepting enquiries.");
+    return;
+  }
+
+  const subject = encodeURIComponent(
+    "NEXAURA DIGITAL - New Project Enquiry"
+  );
+
+  const body = encodeURIComponent(
+    "Name: " + name +
+    "\nEmail: " + email +
+    "\nService: " + service +
+    "\nProject Details: " + message
+  );
+
+  window.location.href =
+    "mailto:" + businessEmail +
+    "?subject=" + subject +
+    "&body=" + body;
+
+});
+
+</script>
+
+</body>
+</html>
